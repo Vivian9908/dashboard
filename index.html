@@ -687,8 +687,7 @@ function renderLock(){
   <input id="lk-mail" type="email" autocomplete="username" value="${esc(c.email)}" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
   <label class="f"><span>Passwort</span><input id="lk-pw" type="password" autocomplete="current-password"></label>
   <div class="err" id="lk-err" role="alert">${esc(msg)}</div>
-  <button class="btn" type="submit" id="lk-go">Öffnen</button>
-  <details class="lkd"><summary class="mute sm">Erstmals einrichten</summary><p class="mute sm">Legt das Passwort fest, das du oben eingegeben hast (mindestens 8 Zeichen). Das geht nur einmal.</p><button class="ghost" type="button" id="lk-new">Eingegebenes Passwort festlegen</button></details></form>`;
+  <button class="btn" type="submit" id="lk-go">Öffnen</button></form>`;
   const er=document.getElementById('lk-err'),go=document.getElementById('lk-go');
   const fail=t=>{er.textContent=t;go.disabled=false;const p=document.getElementById('lk-pw');if(p){p.value='';p.focus()}};
   document.getElementById('lock-form').addEventListener('submit',async ev=>{
