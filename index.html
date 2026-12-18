@@ -9,7 +9,7 @@
 window.VIVI_CONFIG = {
   url: "https://jnydgmgrxmtuhttxnjok.supabase.co",    // Project URL aus Supabase, zum Beispiel "https://abcdefgh.supabase.co"
   key: "sb_publishable_lA26Ala2SKPKyLTWS2FcfQ_sEup6Qil",    // Publishable key (sb_publishable_...) oder anon public key
-  email: "Vivian.petkovsek@hotmail.de"   // E-Mail des Kontos, das du in Supabase angelegt hast
+  email: "Vivian.petkovsek@hotmail.de"
 };
 
 /* ============================================================
@@ -125,6 +125,17 @@ h3{font:600 1.1rem var(--display);margin:0}
 .cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 .cols>*{min-width:0}
 .wide{grid-column:1/-1}
+/* Heute: Spruch, Termine und Essen sind gleich hoch (220px), bei viel Inhalt scrollt die Kachel. To-do scrollt ab 340px. */
+.cols.fix{grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.cols.fix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1250px){.cols.fix{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cols.fix>.card:not(.wide){overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(120,91,103,.45) transparent}
+.cols.fix>.card:not(.wide):nth-child(-n+3){height:220px}
+.cols.fix>.card:not(.wide):nth-child(5){max-height:340px}
+.cols.fix>.card:not(.wide)>header{position:sticky;top:-20px;z-index:2;margin:-20px -20px 0;padding:20px 20px 8px;background:inherit}
+.cols.fix>.card:not(.wide)>*:not(header){flex:none}
+.cols.fix>.qcard>header{position:static;margin:0;padding:0;background:transparent}
+.cols.fix>.qcard::after{top:14px;right:18px;font-size:120px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:0 14px 28px -20px rgba(46,26,35,.55)}
 .card>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8F3F57;background:#F6DCE4;padding:3px 8px;border-radius:99px}
@@ -298,7 +309,7 @@ a.tile:focus-visible{outline-offset:3px}
 .li-main b{font-weight:600;overflow-wrap:anywhere}
 .stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat3 .big{font-size:1.8rem}
 .txt{white-space:pre-wrap;overflow-wrap:anywhere}
-.qcard{align-self:start;background:var(--wine);color:#F6ECF0;border-color:transparent;position:relative;overflow:hidden;justify-content:space-between}
+.qcard{background:var(--wine);color:#F6ECF0;border-color:transparent;position:relative;overflow:hidden;justify-content:space-between}
 .qcard::after{content:"\201C";position:absolute;right:16px;top:-26px;font:600 160px/1 var(--display);color:#E9A5B8;opacity:.22;pointer-events:none}
 .qcard h2{color:#E9A5B8}
 .qcard .q{font:italic 500 1.4rem/1.35 var(--display);position:relative;z-index:1;text-wrap:balance}
@@ -1002,12 +1013,12 @@ function vHeute(){
   const dates=htRange(),ht=habitTracker(dates),q=todayQuote();
   return `<div class="head"><div><h1>${g}, Vivi</h1><p>${fmtLong(TODAY)}</p></div>
     <div class="row">${ring(done/(hl.length||1),92,10,done+'/'+hl.length,'heute')}</div></div>
-  <div class="cols">
+  <div class="cols fix">
   <section class="card qcard"><header><h2>Gedanke des Tages</h2></header><div><div class="q">${esc(q.t)}</div>${q.a?`<div class="qa">${esc(q.a)}</div>`:''}</div></section>
-  ${weatherCard()}
   ${card('Was steht heute an',`<div class="dtl">${evs.length?evs.map(evRow).join(''):'<div class="empty">Keine Termine. Der Tag gehört dir.</div>'}</div>`,{right:plus('event',TODAY,'Termin hinzufügen')})}
-  ${card('To-do',`<div class="stack">${items.join('')||'<div class="empty">Alles erledigt.</div>'}</div>${S.app.todos.some(t=>t.done)?'<button class="ghost" data-act="cleartodos">Erledigte entfernen</button>':''}`,{right:`<span class="pill">${items.length}</span>${plus('todo','','Aufgabe hinzufügen')}`})}
   ${card('Essen heute',meal?`<div class="stack" style="gap:6px"><div style="font:600 1.5rem var(--display)">${esc(meal)}</div>${rez&&(rez.zut||[]).length?`<div class="mute sm">Zutaten: ${esc(rez.zut.map(z=>z.n).join(', '))}</div>`:''}${next?`<div class="mute sm">Morgen: ${esc(next)}</div>`:''}</div>`:`<div class="empty">Für heute ist nichts geplant.</div>`)}
+  ${weatherCard()}
+  ${card('To-do',`<div class="stack">${items.join('')||'<div class="empty">Alles erledigt.</div>'}</div>${S.app.todos.some(t=>t.done)?'<button class="ghost" data-act="cleartodos">Erledigte entfernen</button>':''}`,{right:`<span class="pill">${items.length}</span>${plus('todo','','Aufgabe hinzufügen')}`})}
   ${card('Wie fühlst du dich heute?',`<div class="mood">${[1,2,3,4,5].map(n=>`<button class="${d.mood===n?'on':''}" data-act="set" data-n="1" data-p="${T}.mood" data-v="${n}" aria-label="Tag bewerten mit ${n} von 5">${FACE[n-1]}</button>`).join('')}</div>`)}
   ${card('Habit-Tracker',ht.html,{cls:'wide',right:htControls(dates)+`<span class="pill ok">${ht.pct}% erledigt</span>`+plus('habit','','Gewohnheit hinzufügen')})}
   </div>
