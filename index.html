@@ -10,6 +10,7 @@ window.VIVI_CONFIG = {
   url: "https://jnydgmgrxmtuhttxnjok.supabase.co",    // Project URL aus Supabase, zum Beispiel "https://abcdefgh.supabase.co"
   key: "sb_publishable_lA26Ala2SKPKyLTWS2FcfQ_sEup6Qil",    // Publishable key (sb_publishable_...) oder anon public key
   email: "Vivian.petkovsek@hotmail.de"};
+};
 
 /* ============================================================
    WEGWEISER DURCH DIESE DATEI
@@ -244,7 +245,11 @@ textarea{resize:vertical;line-height:1.5}
 .ht-d.today{background:var(--rose-soft);color:var(--wine);font-weight:700}
 .ct{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--rose);font-size:13px}
 /* Säulen-Kacheln */
-.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.tiles{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Jahresziele sitzen als achte Kachel im Raster und sind genau so groß wie die anderen */
+.tiles>.card{min-height:210px;max-height:258px;overflow-y:auto;padding:18px 20px;border-radius:24px;box-shadow:none}
 .tile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:18px 20px;border-radius:24px;background:var(--tbg);color:var(--tfg);text-decoration:none;min-height:210px}
 .tile::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-46px;bottom:-62px;background:var(--tacc);opacity:.18;pointer-events:none}
 .tile .tl-h{font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--tmute)}
@@ -929,6 +934,7 @@ function tiles(){
   ${tile('essen','cham','Meal Planner',planned.filter(Boolean).length,'von 7 Tagen geplant',`<div class="wk7">${WD.map((w,i)=>`<span class="${planned[i]?'on':''}"><i></i>${w}</span>`).join('')}</div>`,`Gefrierfach: ${A.gefrier.length} Artikel`)}
   ${tile('kiosk','mid','Kalkofen',kp+'%','umgesetzt',`<div class="bar-t" style="background:var(--ttrack)"><i style="width:${kp}%;background:var(--tacc)"></i></div>`,`${k.phase||'Idee'} · Meilensteine ${kd}/${k.tasks.length}${k.stunden?' · '+nf(k.stunden)+' h diese Woche':''}`)}
   ${tile('arbeit','sky','Job Search',open,open===1?'offene Stelle':'offene Stellen',`<div class="seg4" role="img" aria-label="Stellen nach Status">${stat.map((n,i)=>`<i style="flex:${n||.02};background:${SEGC[i]};opacity:${n?1:.25}"></i>`).join('')}</div>`,`${stat[0]} gemerkt · ${stat[1]} beworben · ${stat[2]} Gespräch${stat[2]===1?'':'e'}<br>${cv==null?'Lebenslauf-Datum fehlt noch':'Lebenslauf vor '+cv+' Tagen aktualisiert'}`)}
+  ${goalsCard()}
   </div>`;
 }
 function htRange(){
@@ -1029,7 +1035,7 @@ function vHeute(){
   </div>
   <h2 class="sect">Überblick</h2>
   ${tiles()}
-  <div class="cols" style="margin-top:16px">${goalsCard()}${cloudShow()?cloudCard():''}</div>`;
+  ${cloudShow()?'<div class="cols" style="margin-top:16px">'+cloudCard()+'</div>':''}`;
 }
 function vKalender(){
   const evAt=d=>S.app.events.map((e,i)=>({...e,i})).filter(e=>e.date===d).concat(extFor(d)).sort((a,b)=>a.time.localeCompare(b.time));
@@ -1268,7 +1274,7 @@ const MOD={
  }
 };
 function goalsCard(){
-  return card('Jahresziele 2026',`<div class="stack">${S.app.goals.map((g,i)=>`<div class="li"><button class="li-main" data-act="open" data-k="goal" data-i="${i}" data-c=""><b>${esc(g.t||'Ohne Titel')}</b>${bar(g.pct)}</button><b>${g.pct}%</b></div>`).join('')||'<div class="empty">Noch keine Ziele.</div>'}</div>`,{cls:'wide',right:plus('goal','','Ziel hinzufügen')});
+  return card('Jahresziele 2026',`<div class="stack">${S.app.goals.map((g,i)=>`<div class="li"><button class="li-main" data-act="open" data-k="goal" data-i="${i}" data-c=""><b>${esc(g.t||'Ohne Titel')}</b>${bar(g.pct)}</button><b>${g.pct}%</b></div>`).join('')||'<div class="empty">Noch keine Ziele.</div>'}</div>`,{right:plus('goal','','Ziel hinzufügen')});
 }
 const JQ=[['highlight','Highlight des Tages'],['grat','Dankbar für (drei Dinge)']];
 const FACE=['😞','😕','😐','🙂','😄'];
