@@ -1,11 +1,78 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script>
+/* ============================================================
+   DEINE EINSTELLUNGEN (diese drei Werte trägst du einmal ein)
+   Sie sind für den Browser gedacht und dürfen öffentlich sein.
+   Niemals den "secret" oder "service_role" Schlüssel eintragen.
+   ============================================================ */
+window.VIVI_CONFIG = {
+  url: "https://jnydgmgrxmtuhttxnjok.supabase.co",    // Project URL aus Supabase, zum Beispiel "https://abcdefgh.supabase.co"
+  key: "sb_publishable_lA26Ala2SKPKyLTWS2FcfQ_sEup6Qil",    // Publishable key (sb_publishable_...) oder anon public key
+  email: "Vivian.petkovsek@hotmail.de"   // E-Mail des Kontos, das du in Supabase angelegt hast
+};
+
+/* ============================================================
+   WEGWEISER DURCH DIESE DATEI
+   Alles steht in dieser einen Datei. Suche mit Strg+F (am Mac Cmd+F)
+   nach den Wörtern in Anführungszeichen. Nach jeder Änderung die Datei
+   auf GitHub speichern ("Commit changes"), dann die Seite neu laden.
+
+   Aufbau, von oben nach unten:
+   1. <style>        Aussehen (Farben, Abstände, Handy-Layout)
+   2. <body>         Gerüst: Seitenleiste ("aside") und Hauptbereich ("main")
+   3. <script>       Die Logik: Daten, Seiten, Klicks, Speichern, Cloud
+
+   Aussehen ändern
+   - Farben:           suche ":root{" . Dort stehen --bg (Hintergrund),
+                       --side (Seitenleiste), --wine (dunkles Weinrot),
+                       --rose (Akzent), --panel (Kacheln).
+   - Schriften:        --display (Überschriften), --body (Text)
+   - Breite/Abstände:  suche "main{" (Hauptbereich) und ".cols{"
+                       (Raster der Kacheln: "minmax(min(100%,330px)" ist die
+                       Mindestbreite einer Kachel, kleiner = mehr Spalten)
+   - Spruch-Kachel:    suche ".qcard"
+   - Handy-Ansicht:    alles in "@media(max-width:820px)"
+
+   Inhalte ändern
+   - Namen der Bereiche (Health, Chores ...): suche "const PILLARS"
+   - Sprüche des Tages:    suche "const QUOTES"
+   - Start-Gewohnheiten:   suche "const NV" und "const HAB" (gilt nur für
+                           eine frische Installation. Danach änderst du sie
+                           in der App über "Bearbeiten" im Habit-Tracker)
+   - Wetterort:            in der App über "Ort" in der Wetterkarte.
+                           Standard: suche "settings:{ort:"
+   - Startwerte der App:   suche "function defaults"
+
+   Seiten und Kacheln
+   - Startseite:           suche "function vHeute"
+   - Kalender:             suche "function vKalender"
+   - Bereiche (Health ...): suche "function vSaeule"
+   - Eine einzelne Kachel: suche "function weatherCard", "function migraeneCard",
+                           "function goalsCard" ... Jede Kachel ist eine Funktion,
+                           die mit card('Titel', ...) ein Stück HTML baut.
+   - Eingabe-Fenster (Plus-Knopf): suche "const FORMS". Jede Zeile dort ist
+                           ein Formular: welche Felder, welcher Typ.
+
+   Speichern und Cloud
+   - Alle Daten liegen in einer Variablen "S" (S.app = Listen und Einstellungen,
+     S.days = Tageseinträge). Jede Änderung ruft markDirty(...) auf, danach
+     speichert "flush" lokal im Browser und schiebt den Stand in die Cloud.
+   - Cloud-Teil (Anmeldung, Sync, Sperrseite): suche "async function cSync"
+     und "function renderLock".
+   - Passwortsperre nach X Minuten im Hintergrund: suche "RELOCK".
+
+   Wichtig: Wenn du etwas änderst und die Seite bleibt weiß, hast du
+   wahrscheinlich ein Anführungszeichen oder eine Klammer gelöscht.
+   Dann die letzte Änderung rückgängig machen (auf GitHub: History).
+   ============================================================ */
+</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#2E1A23">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Life">
@@ -46,7 +113,7 @@ button{cursor:pointer}
 .status{margin-top:auto;margin-right:14px;padding:10px 12px;font-size:12px;color:#C9B3BC;border-top:1px solid rgba(255,255,255,.14)}
 .status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8FD3B0;margin-right:6px}
 .status i.warn{background:#EBCB86}
-main{flex:1;min-width:0;padding-block:28px 56px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));max-width:1280px}
+main{flex:1;min-width:0;padding-block:28px 56px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 h1{font:italic 600 clamp(1.9rem,3.6vw,2.7rem)/1.1 var(--display);margin:0;text-wrap:balance;color:var(--wine)}
 h2{display:flex;align-items:center;gap:8px;font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--wine);margin:0}
 h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rose);flex:none}
@@ -231,7 +298,7 @@ a.tile:focus-visible{outline-offset:3px}
 .li-main b{font-weight:600;overflow-wrap:anywhere}
 .stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat3 .big{font-size:1.8rem}
 .txt{white-space:pre-wrap;overflow-wrap:anywhere}
-.qcard{background:var(--wine);color:#F6ECF0;border-color:transparent;position:relative;overflow:hidden;justify-content:space-between}
+.qcard{align-self:start;background:var(--wine);color:#F6ECF0;border-color:transparent;position:relative;overflow:hidden;justify-content:space-between}
 .qcard::after{content:"\201C";position:absolute;right:16px;top:-26px;font:600 160px/1 var(--display);color:#E9A5B8;opacity:.22;pointer-events:none}
 .qcard h2{color:#E9A5B8}
 .qcard .q{font:italic 500 1.4rem/1.35 var(--display);position:relative;z-index:1;text-wrap:balance}
@@ -270,12 +337,15 @@ body.mo{overflow:hidden}
   main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
 }
 @media(prefers-reduced-motion:no-preference){.btn,.ghost,.chk,.hd{transition:background .15s,border-color .15s}.tile{transition:transform .2s}.tile:hover{transform:translateY(-3px)}}
+.status .sc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.status .sc button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#E8D8DF;border-radius:10px;padding:5px 9px;font:inherit;font-size:12px;cursor:pointer}.status .sc button:hover{background:rgba(255,255,255,.16)}
+.navb{display:none}
+@media(max-width:820px){.navb{display:block;text-align:left;background:none;border:0;color:#D9C6CE;font:inherit;padding:13px 14px;font-size:16px;cursor:pointer}}
 .mc .me.ext{background:rgba(156,180,214,.35);font-style:italic}
 #lock{min-height:100vh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) 20px;background:var(--side,#2E1A23)}
 .lockc{width:100%;max-width:380px;background:var(--panel,#F6F3F6);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .lockc .av{margin:0 auto}.lockc h1{text-align:center;font-size:1.7rem;font-style:italic}.lockc p{text-align:center}
 .lockc .btn{padding:12px 16px}.lkd summary{cursor:pointer;padding:6px 0}.lkd .f{margin-top:10px}
-</style><script src="config.js"></script></head><body>
+</style></head><body>
 
 <div class="app">
   <aside class="side">
@@ -365,29 +435,23 @@ function defaults(){return{
   quotes:[],
   migraene:[],supps:[],meds:[],
   habitList:[...NV,...HAB].map(x=>({id:x[0],t:x[1]})),
-  events:[
-    {id:'e1',date:TODAY,time:'09:00',t:'Beispiel: Wochenplan ansehen',done:false},
-    {id:'e2',date:TODAY,time:'12:30',t:'Beispiel: Spaziergang',done:false},
-    {id:'e3',date:TODAY,time:'18:00',t:'Beispiel: Telefonat mit Familie',done:false}],
-  todos:[{id:'t1',t:'Beispiel: Lebenslauf prüfen',date:'',done:false}],
+  events:[],
+  todos:[],
   cv:{date:''},
-  jobs:[{id:'j1',firma:'Beispiel GmbH',rolle:'Softwareentwicklerin',status:'gemerkt'}],
+  jobs:[],
   money:{sparrate:'',verfuegbar:'',ziel:'Rücklage',zielBetrag:'',zielStand:''},
   anlagen:[],kredite:[],wuensche:[],gutes:[],
   versich:[],
   haushalt:[],hhSeed:false,fin2:false,hhTheme:['Schlafzimmer','Wohnzimmer','Küche','Bad','Flur','Reset',''],
   docs:{arbeit:[],kiosk:[]},
-  rezepte:[
-    {id:'r1',t:'Linsen-Dal',kat:'Abendessen',zut:[{m:'200',e:'g',n:'Rote Linsen'},{m:'400',e:'ml',n:'Kokosmilch'},{m:'1',e:'',n:'Zwiebel'},{m:'1',e:'Stück',n:'Ingwer'},{m:'150',e:'g',n:'Spinat'}],anl:'Zwiebel und Ingwer anbraten, Linsen und Kokosmilch zugeben, etwa 20 Minuten köcheln, Spinat unterheben.',koch:[]},
-    {id:'r2',t:'Ofengemüse',kat:'Abendessen',zut:[{m:'2',e:'',n:'Süßkartoffeln'},{m:'1',e:'',n:'Brokkoli'},{m:'2',e:'',n:'Paprika'},{m:'3',e:'EL',n:'Olivenöl'}],anl:'Gemüse schneiden, mit Öl mischen, bei 200 Grad etwa 30 Minuten backen.',koch:[]},
-    {id:'r3',t:'Shakshuka',kat:'Frühstück',zut:[{m:'4',e:'',n:'Eier'},{m:'1',e:'Dose',n:'Tomaten'},{m:'1',e:'',n:'Paprika'},{m:'1',e:'',n:'Zwiebel'}],anl:'Zwiebel und Paprika anbraten, Tomaten zugeben, Eier einschlagen und stocken lassen.',koch:[]}],
+  rezepte:[],
   plan:{},
-  gefrier:[{id:'g1',t:'Beispiel: Suppe',menge:'2 Portionen',datum:addDays(TODAY,-20)}],
+  gefrier:[],
   einkauf:[],
   kiosk:{konzept:'',sortiment:'',ziel:'',stand:'',stunden:'',tasks:[
     {id:'k1',t:'Konzept in einem Satz formulieren',done:false},{id:'k2',t:'Standort-Ideen sammeln',done:false},
     {id:'k3',t:'Kostenplan aufstellen',done:false},{id:'k4',t:'Genehmigungen und Auflagen klären',done:false},{id:'k5',t:'Sortiment und Preise entwerfen',done:false}]},
-  goals:[{id:'z1',t:'Beispiel: 24 Bücher lesen',pct:40},{id:'z2',t:'Beispiel: Kiosk-Konzept fertig',pct:25},{id:'z3',t:'Beispiel: 3× pro Woche trainieren',pct:60}],
+  goals:[],
   score:{weeks:{}}
 }}
 const TPL={
@@ -445,7 +509,7 @@ function setStatus(){
   else if(MODE==='cloud')t='Privat in der Cloud gespeichert';
   else if(cOn()&&CST==='ok'){t='In der Cloud synchron';w=false}
   else{t='Auf diesem Gerät gespeichert';w=false}
-  el.innerHTML='<i class="'+(w?'warn':'')+'"></i>'+t;
+  el.innerHTML='<i class="'+(w?'warn':'')+'"></i>'+t+cloudSide();
 }
 const HH_SEED={
  w:[[0,['Nachttisch abstauben','Spiegel reinigen','Staub wischen','Schreibtisch abwischen','Klamotten sortieren','Saugen']],
@@ -477,6 +541,14 @@ function normalize0(){
     HH_SEED.d.forEach(t=>A.haushalt.push(hhItem(t,'taeglich')));
     HH_SEED.m.forEach(t=>A.haushalt.push(hhItem(t,'monat')));
     A.hhSeed=true;markDirty(['app','haushalt']);markDirty(['app','hhSeed']);markDirty(['app','hhTheme']);
+  }
+  if(!A.demo2){
+    const nb=x=>!/^Beispiel/.test(x||'');
+    A.events=(A.events||[]).filter(e=>nb(e.t));A.todos=(A.todos||[]).filter(e=>nb(e.t));
+    A.jobs=(A.jobs||[]).filter(e=>nb(e.firma));A.gefrier=(A.gefrier||[]).filter(e=>nb(e.t));A.goals=(A.goals||[]).filter(e=>nb(e.t));
+    const R0={r1:'Linsen-Dal',r2:'Ofengemüse',r3:'Shakshuka'};
+    A.rezepte=(A.rezepte||[]).filter(r=>!(R0[r.id]===r.t&&!(r.koch||[]).length));
+    A.demo2=true;['events','todos','jobs','gefrier','goals','rezepte','demo2'].forEach(k=>markDirty(['app',k]));
   }
   if(!A.fin2){
     A.anlagen=A.anlagen.filter(a=>!/^Beispiel/.test(a.name||''));A.versich=(A.versich||[]).filter(v=>!/^Beispiel/.test(v.name||''));
@@ -612,9 +684,15 @@ async function cToken(){
     const r=await cfetch('/rest/v1/rpc/create_ingest_token',{method:'POST',body:'{}'});
     if(!r.ok)throw 0;CTOK=await r.json();
   }catch(e){CTOK='';CMSG='Der Zugang konnte nicht erstellt werden. Hast du das SQL-Skript ausgeführt?'}
+  if(CUR!=='heute'){CUR='heute';history.replaceState(null,'','#heute')}
   render();
 }
 function cOut(msg){CSES=null;LSX.del(SK);try{sessionStorage.removeItem('vivi-unlocked')}catch(e){}try{if(msg)sessionStorage.setItem('vivi-lockmsg',msg)}catch(e){}location.reload()}
+function cloudShow(){return !cOn()||CST==='err'||CST==='auth'||CST==='conflict'||!!CTOK}
+function cloudSide(){
+  if(!cOn())return '';
+  return `<div class="sc"><button type="button" data-act="cl-sync">Sync</button><button type="button" data-act="cl-tok">Kurzbefehle</button><button type="button" data-act="cl-lock">Sperren</button></div>`;
+}
 function cloudCard(){
   if(!cOn()){
     return card('Cloud-Sync',`<div class="mute sm">Die Verbindung zur Cloud fehlt gerade. Sperre die App und öffne sie mit Internetverbindung erneut.</div><div class="row"><button class="btn" data-act="cl-lock">Sperren</button></div>`);
@@ -624,7 +702,7 @@ function cloudCard(){
   let body=`<div class="row"><span class="pill ${warn?'warn':'ok'}">${esc(st)}</span><span class="mute sm">${esc(CSES.email||'')}</span></div>`;
   if(CMSG)body+=`<div class="mute sm">${esc(CMSG)}</div>`;
   if(CST==='conflict'){
-    body+=`<div class="sm"><b>Auf diesem Gerät und in der Cloud gibt es unterschiedliche Daten.</b> Wähle, welcher Stand gelten soll. Der andere wird überschrieben. Lade vorher bei Bedarf unten eine Sicherung herunter.</div><div class="row"><button class="btn" data-act="cl-remote">Cloud-Stand laden</button><button class="ghost" data-act="cl-local">Diesen Stand hochladen</button></div>`;
+    body+=`<div class="sm"><b>Auf diesem Gerät und in der Cloud gibt es unterschiedliche Daten.</b> Wähle, welcher Stand gelten soll. Der andere wird überschrieben. </div><div class="row"><button class="btn" data-act="cl-remote">Cloud-Stand laden</button><button class="ghost" data-act="cl-local">Diesen Stand hochladen</button></div>`;
   }else{
     body+=`<div class="mute sm">${HEALTHN?'Apple Health: letzte Werte vom '+esc(fmtShort(HLAST))+'.':'Aus Apple Health sind noch keine Werte angekommen.'}</div>`;
     body+=`<div class="row"><button class="btn" data-act="cl-sync">Jetzt synchronisieren</button><button class="ghost" data-act="cl-tok">Zugang für Kurzbefehle</button><button class="ghost" data-act="cl-lock">Sperren</button></div>`;
@@ -633,7 +711,7 @@ function cloudCard(){
     body+=`<div class="stack" style="gap:8px"><div class="sm"><b>Diese drei Angaben brauchst du im Kurzbefehl.</b> Der Zugangscode wird nur jetzt angezeigt. Ein neuer Code macht den alten ungültig.</div>
     <label class="f"><span>URL</span><input readonly value="${esc(CCFG.url)}" onfocus="this.select()"></label>
     <label class="f"><span>Anon public Key</span><input readonly value="${esc(CCFG.key)}" onfocus="this.select()"></label>
-    <label class="f"><span>Zugangscode</span><input readonly value="${esc(CTOK)}" onfocus="this.select()"></label></div>`;
+    <label class="f"><span>Zugangscode</span><input readonly value="${esc(CTOK)}" onfocus="this.select()"></label><div class="row"><button class="btn" data-act="cl-tokx">Fertig</button></div></div>`;
   }
   return card('Cloud-Sync',body);
 }
@@ -643,6 +721,7 @@ function cAct(a){
   if(a==='cl-up'){cDlgGo('up');return true}
   if(a==='cl-sync'){cSync();return true}
   if(a==='cl-tok'){cToken();return true}
+  if(a==='cl-tokx'){CTOK='';render();return true}
   if(a==='cl-out'||a==='cl-lock'){cLock();return true}
   if(a==='cl-remote'){if(CCONF){cApply(CCONF);CBUSY=false;CST='';cSync()}return true}
   if(a==='cl-local'){CBUSY=true;cPush().then(()=>{CBUSY=false;CST='';cSync()}).catch(()=>{CBUSY=false;CST='err';CMSG='Hochladen fehlgeschlagen.';render()});return true}
@@ -732,7 +811,6 @@ function renderLock(){
 async function boot(){
   if(gateNeeded()){renderLock();return}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-  try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
   render();
   let loaded=false;
   try{
@@ -898,7 +976,7 @@ function weatherCard(){
   else if(WSTATE==='err'&&!(w&&w.data))body=`<div class="empty">Das Wetter konnte nicht geladen werden.</div><button class="ghost" data-act="wx">Erneut versuchen</button>`;
   else if(w&&w.data&&w.ort===ort){
     const dt=w.data,now=dt.now||{};
-    body=`<div class="wx-now">${wIcon(now.cond)}<div><div class="big">${now.temp!=null?Math.round(now.temp)+'°':'–'}</div><div class="mute sm">${esc(now.cond||'')} · ${esc(ort)}</div></div></div>
+    body=`<div class="wx-now">${wIcon(now.cond)}<div><div class="big">${now.temp!=null?Math.round(now.temp)+'°':'–'}</div><div class="mute sm">${esc(now.cond||'')} · ${esc((w.geo&&w.geo.name)||ort)}</div></div></div>
     <div class="wx">${(dt.days||[]).slice(0,5).map(x=>`<div class="wx-d"><b>${x.date?WD[wdi(x.date)]:''}</b>${wIcon(x.cond)}<span>${x.max!=null?Math.round(x.max)+'°':'–'}</span><span class="mute">${x.min!=null?Math.round(x.min)+'°':''}</span></div>`).join('')}</div>
     <div class="mute sm">Daten von Open-Meteo, Stand ${esc(w.day===TODAY?'heute':fmtShort(w.day))}.</div>`;
   }else body=`<div class="empty">Noch keine Daten.</div><button class="ghost" data-act="wx">Wetter laden</button>`;
@@ -924,7 +1002,6 @@ function vHeute(){
   const dates=htRange(),ht=habitTracker(dates),q=todayQuote();
   return `<div class="head"><div><h1>${g}, Vivi</h1><p>${fmtLong(TODAY)}</p></div>
     <div class="row">${ring(done/(hl.length||1),92,10,done+'/'+hl.length,'heute')}</div></div>
-  <div class="note">Alles mit „Beispiel“ kannst du überschreiben oder löschen.</div>
   <div class="cols">
   <section class="card qcard"><header><h2>Gedanke des Tages</h2></header><div><div class="q">${esc(q.t)}</div>${q.a?`<div class="qa">${esc(q.a)}</div>`:''}</div></section>
   ${weatherCard()}
@@ -936,7 +1013,7 @@ function vHeute(){
   </div>
   <h2 class="sect">Überblick</h2>
   ${tiles()}
-  <div class="cols" style="margin-top:16px">${goalsCard()}${cloudCard()}${backupCard()}</div>`;
+  <div class="cols" style="margin-top:16px">${goalsCard()}${cloudShow()?cloudCard():''}</div>`;
 }
 function vKalender(){
   const evAt=d=>S.app.events.map((e,i)=>({...e,i})).filter(e=>e.date===d).concat(extFor(d)).sort((a,b)=>a.time.localeCompare(b.time));
@@ -1084,11 +1161,13 @@ function medCard(){
   const fest=L.filter(e=>e.art!=='bedarf'),bed=L.filter(e=>e.art==='bedarf');
   return card('Medikamente',`${fest.length?`<div class="stack">${fest.map(row).join('')}</div>`:''}${bed.length?`<div class="mute sm" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:8px">Bei Bedarf</div><div class="stack">${bed.map(row).join('')}</div>`:''}${L.length?'':'<div class="empty">Noch keine Medikamente. Mit dem + legst du sie an.</div>'}`,{right:plus('med','','Medikament hinzufügen')});
 }
+let RZDEL=null;
 function rezeptView(i){
   const r=S.app.rezepte[i],K=(r.koch||[]).slice().sort().reverse(),n=K.length;
   const zl=(r.zut||[]).length?`<div class="zv">${r.zut.map(z=>`<div class="zq">${esc([z.m,z.e].filter(Boolean).join(' '))}</div><div>${esc(z.n)}</div>`).join('')}</div>`:'<div class="empty">Keine Zutaten eingetragen.</div>';
   const did=K.includes(TODAY);
   return card(esc(r.t||'Ohne Titel'),`<div class="row"><span class="mute sm">${[r.kat,n?n+'x gekocht, zuletzt am '+fmtShort(K[0]):'noch nicht gekocht'].filter(Boolean).map(esc).join(' · ')}</span></div>`,{cls:'wide',right:`<button class="ghost" data-act="rzback">‹ Alle Rezepte</button>${editBtn('rezept','','Bearbeiten').replace('data-i=""','data-i="'+i+'"')}<button class="btn" data-act="rzkoch" data-id="${r.id}" ${did?'disabled':''}>${did?'Heute gekocht ✓':'Heute gekocht'}</button>`})
+  +card('Rezept löschen',RZDEL===r.id?`<div class="sm"><b>„${esc(r.t||'Ohne Titel')}“ wirklich löschen?</b> Das lässt sich nicht rückgängig machen.</div><div class="row"><button class="btn" data-act="rzdelok" data-id="${r.id}">Ja, löschen</button><button class="ghost" data-act="rzdelno">Abbrechen</button></div>`:`<div class="row"><button class="ghost" data-act="rzdel" data-id="${r.id}">Dieses Rezept löschen</button></div>`)
   +card('Zutaten',zl)
   +card('Anleitung',r.anl?`<div class="txt">${esc(r.anl)}</div>`:'<div class="empty">Noch keine Anleitung. Über „Bearbeiten“ kannst du eine eintragen.</div>')
   +(n?card('Gekocht am',`<div class="stack">${K.slice(0,8).map(d=>`<div class="li"><span class="li-main"><b>${WD[wdi(d)]}, ${parse(d).getDate()}.${parse(d).getMonth()+1}.${parse(d).getFullYear()}</b></span><button class="x" data-act="rzunk" data-id="${r.id}" data-d="${d}" aria-label="Eintrag entfernen">×</button></div>`).join('')}</div>`):'');
@@ -1182,7 +1261,7 @@ const VF=Object.assign({heute:vHeute,kalender:vKalender},Object.fromEntries(PILL
 
 /* ---------- Rendern ---------- */
 function render(){
-  document.getElementById('nav').innerHTML=VIEWS.map(v=>`${v[0]==='p-gesund'?'<div class="navh"></div>':''}<a href="#${v[0]}" data-nav="${v[0]}" class="${CUR===v[0]?'on':''}">${v[1]}</a>`).join('');
+  document.getElementById('nav').innerHTML=VIEWS.map(v=>`${v[0]==='p-gesund'?'<div class="navh"></div>':''}<a href="#${v[0]}" data-nav="${v[0]}" class="${CUR===v[0]?'on':''}">${v[1]}</a>`).join('')+(cOn()?'<button type="button" class="navb" data-act="cl-sync">Synchronisieren</button><button type="button" class="navb" data-act="cl-lock">Sperren</button>':'');
   {const c=document.getElementById('cur'),on=document.querySelector('#nav a.on');if(c)c.textContent=on?on.textContent:'';const sd=document.querySelector('.side');if(sd){sd.classList.remove('open');const bb=document.getElementById('burg');if(bb){bb.setAttribute('aria-expanded','false');bb.setAttribute('aria-label','Menü öffnen')}}}
   const m=document.getElementById('main'),y=window.scrollY;
   m.innerHTML=VF[CUR]();window.scrollTo(0,y);setStatus();
@@ -1227,16 +1306,18 @@ const WMO=c=>c<=1?'sonnig':c===2?'teils bewölkt':c===3?'bewölkt':(c===45||c===
 async function loadWeather(force){
   const ort=((S.app.settings||{}).ort||'').trim(),w=S.app.weather;
   if(!ort||WBUSY)return;
-  if(!force&&w&&w.data&&w.ort===ort&&w.day===TODAY&&Date.now()-(w.ts||0)<3*36e5)return;
+  if(!force&&w&&w.gv===2&&w.data&&w.ort===ort&&w.day===TODAY&&Date.now()-(w.ts||0)<3*36e5)return;
   WBUSY=true;WSTATE='load';if(CUR==='heute')render();
   try{
-    let geo=w&&w.ort===ort&&w.geo?w.geo:null;
+    let geo=w&&w.ort===ort&&w.gv===2&&w.geo?w.geo:null;
     if(!geo){
-      const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(ort)+'&count=1&language=de&format=json');
+      const parts=ort.split(',').map(x=>x.trim()).filter(Boolean),nm=parts[0],reg=(parts[1]||'Baden-Württemberg').toLowerCase();
+      const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(nm)+'&count=20&language=de&format=json');
       if(!r.ok)throw new Error('geo');
-      const j=await r.json(),g=j.results&&j.results[0];
+      const j=await r.json(),L=(j.results||[]),de=L.filter(x=>x.country_code==='DE'),pool=de.length?de:L;
+      const g=pool.find(x=>(x.admin1||'').toLowerCase().includes(reg))||pool[0];
       if(!g)throw {code:'nofind'};
-      geo={lat:g.latitude,lon:g.longitude};
+      geo={lat:g.latitude,lon:g.longitude,name:g.name+(g.admin1?' ('+g.admin1+')':'')};
     }
     const r2=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+geo.lat+'&longitude='+geo.lon+'&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5');
     if(!r2.ok)throw new Error('fc');
@@ -1244,7 +1325,7 @@ async function loadWeather(force){
     if(!j.daily||!Array.isArray(j.daily.time))throw new Error('shape');
     const data={now:{temp:j.current&&isFinite(j.current.temperature_2m)?Number(j.current.temperature_2m):null,cond:j.current?WMO(j.current.weather_code):''},
       days:j.daily.time.map((d,i)=>({date:d,min:j.daily.temperature_2m_min[i],max:j.daily.temperature_2m_max[i],cond:WMO(j.daily.weather_code[i])}))};
-    setPath('app.weather',{ort,day:TODAY,ts:Date.now(),geo,data});
+    setPath('app.weather',{ort,day:TODAY,ts:Date.now(),geo,data,gv:2});
     WSTATE='';
   }catch(e){WSTATE=e&&e.code==='nofind'?'nofind':'err'}
   WBUSY=false;if(CUR==='heute')render();
@@ -1422,7 +1503,10 @@ document.addEventListener('click',e=>{
   else if(a==='hhd'){const pth='days.'+b.dataset.d+'.hd.'+b.dataset.id;setPath(pth,!getPath(pth))}
   else if(a==='hhm'){const h=S.app.haushalt.find(x=>x.id===b.dataset.id);if(h){h.log=h.log||{};const ym=b.dataset.ym;if(h.log[ym])delete h.log[ym];else h.log[ym]=true;if(ym===TODAY.slice(0,7))h.last=h.log[ym]?TODAY:'';markDirty(['app','haushalt'])}}
   else if(a==='rzopen'){RZV=b.dataset.id;window.scrollTo(0,0)}
-  else if(a==='rzback'){RZV=null}
+  else if(a==='rzback'){RZV=null;RZDEL=null}
+  else if(a==='rzdel'){RZDEL=b.dataset.id}
+  else if(a==='rzdelno'){RZDEL=null}
+  else if(a==='rzdelok'){const k=S.app.rezepte.findIndex(r=>r.id===b.dataset.id);if(k>=0){S.app.rezepte.splice(k,1);markDirty(['app','rezepte'])}RZDEL=null;RZV=null}
   else if(a==='rzkoch'){const r=S.app.rezepte.find(x=>x.id===b.dataset.id);if(r){r.koch=r.koch||[];if(!r.koch.includes(TODAY))r.koch.push(TODAY);markDirty(['app','rezepte'])}}
   else if(a==='rzunk'){const r=S.app.rezepte.find(x=>x.id===b.dataset.id);if(r){const k=(r.koch||[]).indexOf(b.dataset.d);if(k>=0)r.koch.splice(k,1);markDirty(['app','rezepte'])}}
   else if(a==='calnav'){
